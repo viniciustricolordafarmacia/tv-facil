@@ -93,7 +93,6 @@ background:rgba(0,0,0,.35);color:#fff;font-size:18px;outline:none}
 <label>Ou escolha o arquivo da lista</label>
 <input type="file" id="m3uFile" accept=".m3u,.m3u8,.txt">
 <button class="btn foc" onclick="voltarTeste()">Voltar para a lista de teste</button>
-<button class="btn foc" id="btnMelhor" onclick="alternarMelhor()"></button>
 <div id="configMsg"></div>
 </div></section>
 </main>
@@ -227,7 +226,7 @@ function teclaPin(t){
 /* ---- Config ---- */
 function atualizarConfig(){
  $("contagem").textContent=canais.length+" canais · "+favs.size+" favoritos";
- $("btnMelhor").textContent=melhor?"Desativar Modo Melhor Idade":"Ativar Modo Melhor Idade";
+ 
 }
 function parseM3U(txt){const out=[];let cur=null;
  txt.split(/\r?\n/).forEach(l=>{l=l.trim();
