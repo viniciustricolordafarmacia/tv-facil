@@ -242,7 +242,7 @@ function aplicarLista(l,msg){if(!l.length){$("configMsg").textContent="Não enco
  $("configMsg").textContent=msg+" ("+l.length+" canais)";}
 async function carregarUrl(){const u=$("m3uUrl").value.trim();if(!u)return;
  $("configMsg").textContent="Carregando…";
- try{const r=await fetch(u);aplicarLista(parseM3U(await r.text()),"Lista carregada!");}
+ try{let r;try{r=await fetch(u);if(!r.ok)throw 0;}catch(e){r=await fetch("/api/lista?u="+encodeURIComponent(u));}aplicarLista(parseM3U(await r.text()),"Lista carregada!");}
  catch(e){$("configMsg").textContent="Não consegui baixar essa lista. Confira o endereço.";}}
 $("m3uFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
  f.text().then(t=>aplicarLista(parseM3U(t),"Lista carregada!"));};
