@@ -171,7 +171,7 @@ function toggleFav(c){const k=chave(c);favs.has(k)?favs.delete(k):favs.add(k);st
 function play(i){
  if(i<0||i>=listaAtual.length)return;idxAtual=i;const c=listaAtual[i];
  store.set("tvf_last",c.name);
- $("player").classList.remove("oculto");$("gear").classList.add("oculto");
+ $("player").classList.remove("oculto");if(melhor){const g=$("gear");g.classList.remove("oculto");clearTimeout(gearTimer);gearTimer=setTimeout(()=>g.classList.add("oculto"),15000);}else $("gear").classList.add("oculto");
  const v=$("video");
  if(hls){hls.destroy();hls=null}
  if(window.Hls&&Hls.isSupported()&&/\.m3u8/i.test(c.url)){hls=new Hls();hls.loadSource(c.url);hls.attachMedia(v);
@@ -279,7 +279,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"||e.key==="Backspace"){
    e.preventDefault();
    if(melhor){const g=$("gear");g.classList.remove("oculto");g.focus();
-    clearTimeout(gearTimer);gearTimer=setTimeout(()=>g.classList.add("oculto"),6000);}
+    clearTimeout(gearTimer);gearTimer=setTimeout(()=>g.classList.add("oculto"),15000);}
    else{pararPlayer();tela("lista");}
    return;}
   if(!$("gear").classList.contains("oculto")&&e.key==="Enter"){gearClick();return}
